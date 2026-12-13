@@ -1,5 +1,3 @@
-// Fill out your copyright notice in the Description page of Project Settings.
-
 #pragma once
 
 #include "CoreMinimal.h"
@@ -14,4 +12,8 @@ class FRONTENDUI_API AFrontendPlayerController : public APlayerController
 {
 	GENERATED_BODY()
 	
+protected:
+	//~ Begin APlayerController interface
+	virtual void OnPossess(APawn* InPawn) override;
+	//~ End APlayerController interface
 };
