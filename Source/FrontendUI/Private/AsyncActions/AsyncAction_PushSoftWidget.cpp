@@ -38,6 +38,7 @@ void UAsyncAction_PushSoftWidget::Activate()
 					PushedWidget->SetOwningPlayer(CachedOwningPC.Get());
 					OnWidgetCreatedBeforePush.Broadcast(PushedWidget);
 					break;
+				
 				case EAsyncPushWidgetState::AfterPush:
 					AfterPush.Broadcast(PushedWidget);
 					if (bCachedFocusOnNewlyPushedWidget)
@@ -49,6 +50,7 @@ void UAsyncAction_PushSoftWidget::Activate()
 					}
 					SetReadyToDestroy();
 					break;
+				
 				default:
 					break;
 			}
