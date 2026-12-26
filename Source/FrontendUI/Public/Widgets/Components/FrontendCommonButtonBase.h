@@ -23,6 +23,9 @@ protected:
 	virtual void NativePreConstruct() override;
 	//~ End UUserWidget Interface
 	
+	//~ Begin UCommonButtonBase Interface
+	virtual void NativeOnCurrentTextStyleChanged() override;
+	//~ End UCommonButtonBase Interface
 private:
 	//**** Bound Widgets ****//
 	UPROPERTY(meta = (BindWidgetOptional))
