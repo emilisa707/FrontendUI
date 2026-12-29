@@ -105,13 +105,15 @@ void UWidget_ConfirmScreen::InitConfirmScreen(UConfirmScreenInfoObject* InScreen
 		default:
 			break;
 		}
+		
 		UFrontendCommonButtonBase* AddedButton = DynamicEntryBox_Buttons->CreateEntry<UFrontendCommonButtonBase>();
 		AddedButton->SetButtonText(AvailableButtonInfo.ButtonTextToDisplay);
 		AddedButton->SetTriggeredInputAction(InputActionRowHandle);
 		AddedButton->OnClicked().AddLambda(
-			[ClickedButtonCallback, AvailableButtonInfo]()
+			[ClickedButtonCallback, AvailableButtonInfo, this]()
 			{
 				ClickedButtonCallback(AvailableButtonInfo.ConfirmScreenButtonType);
+				DeactivateWidget();
 			}
 		);
 	}
@@ -119,7 +121,7 @@ void UWidget_ConfirmScreen::InitConfirmScreen(UConfirmScreenInfoObject* InScreen
 	if (DynamicEntryBox_Buttons->GetNumEntries() != 0)
 	{
 		/*
-		 * Set focust on last button. so inf there are two buttons, one is ye, one is no.
+		 * Set focus on last button. so if there are two buttons, one is yes, one is no.
 		 * our gamepad will focus on the no button.
 		 */
 		DynamicEntryBox_Buttons->GetAllEntries().Last()->SetFocus();

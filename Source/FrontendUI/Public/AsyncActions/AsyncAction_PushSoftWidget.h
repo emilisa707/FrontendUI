@@ -18,7 +18,7 @@ class FRONTENDUI_API UAsyncAction_PushSoftWidget : public UBlueprintAsyncActionB
 	GENERATED_BODY()
 	
 public:
-	UFUNCTION(BlueprintCallable, meta = (WorldContext = "WorldContextObject", HidePin = "WorldContextObject", BlueprintInternalUseOnly = "true"), DisplayName = "Push Soft Widget To Widget Stack")
+	UFUNCTION(BlueprintCallable, meta = (WorldContext = "WorldContextObject", HidePin = "WorldContextObject", BlueprintInternalUseOnly = "true", DisplayName = "Push Soft Widget To Widget Stack"))
 	static UAsyncAction_PushSoftWidget* PushSoftWidget(const UObject* WorldContextObject, 
 		APlayerController* OwningPlayerController, 
 		TSoftClassPtr<UWidget_ActivatableBase> InSoftWidgetClass, 
