@@ -48,12 +48,16 @@ class FRONTENDUI_API UWidget_ConfirmScreen : public UWidget_ActivatableBase
 {
 	GENERATED_BODY()
 	
+public:
+	//Gets called outside of the class when this widget is constructed and before it's pushed to the widget stack.
+	void InitConfirmScreen(UConfirmScreenInfoObject* InScreenInfoObject, TFunction<void(EConfirmScreenButtonType)> ClickedButtonCallback);
+	
 private:
 	UPROPERTY(meta = (BindWidget))
-	UCommonTextBlock* ConfirmTextBlock_Title;
+	UCommonTextBlock* CommonTextBlock_Title;
 	
 	UPROPERTY(meta = (BindWidget))
-	UCommonTextBlock* ConfirmTextBlock_Message;
+	UCommonTextBlock* CommonTextBlock_Message;
 	
 	UPROPERTY(meta = (BindWidget))
 	UDynamicEntryBox* DynamicEntryBox_Buttons;
