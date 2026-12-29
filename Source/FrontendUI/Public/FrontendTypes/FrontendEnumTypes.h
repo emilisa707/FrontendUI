@@ -14,5 +14,6 @@ enum class EConfirmScreenButtonType : uint8
 {
 	Confirmed,
 	Cancelled,
+	Closed,
 	Unknown UMETA(Hidden)
 };
